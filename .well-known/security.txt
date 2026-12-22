@@ -1,0 +1,8 @@
+# Security contact for https://portfolio-gules-psi-41.vercel.app/
+# Found a vulnerability on this site? Please report it privately first.
+Contact: mailto:kumarsaravanan2005@gmail.com
+Expires: 2027-12-22T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://portfolio-gules-psi-41.vercel.app/.well-known/security.txt
+
+# guardian-log: 46676e747220332f333a2045626867723a202f23696e687967207c2053796e743a2046587b74683465713134615f61336933655f6679333363667d

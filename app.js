@@ -85,11 +85,11 @@
 
   /* Router */
   const views=[...document.querySelectorAll('.view')];
-  const titles={home:'Home',about:'About',projects:'Projects',experience:'Experience',lost:'Not found'};
+  const titles={home:'Home',about:'About',projects:'Projects',experience:'Experience',lost:'Not found',vault:'Vault'};
   let current='home';
   function route(target){
     let v=target||(location.hash||'#home').slice(1)||'home';
-    if(!['home','about','projects','experience'].includes(v))v='lost';
+    if(!['home','about','projects','experience','vault'].includes(v))v='lost';
     current=v;
     if(!swung){swung=true;if(v==='home'&&!reduce)setTimeout(swingIn,350);else revealGuardian(false)}
     views.forEach(s=>s.classList.toggle('active',s.dataset.view===v));
@@ -97,9 +97,10 @@
     document.querySelectorAll('.sticker,.tabbar a').forEach(a=>{
       if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
-    document.querySelector('.topbar').style.display=v==='lost'?'none':'';
-    document.querySelector('.mob').style.display=v==='lost'?'none':'';
-    document.querySelector('.fab').style.display=v==='lost'?'none':'';
+    const bare=v==='lost'||v==='vault';
+    document.querySelector('.topbar').style.display=bare?'none':'';
+    document.querySelector('.mob').style.display=bare?'none':'';
+    document.querySelector('.fab').style.display=bare?'none':'';
     document.title=titles[v]+' | Saravanan Kumar';
     scrollTo(0,0);
   }
@@ -211,7 +212,7 @@
     document.querySelector('.lk-track').textContent=T.name;
     document.querySelector('.lk-state').textContent=playing?'Music · Now playing':'Music · Paused';
     $('npPlay').innerHTML=playing?PAUSE:PLAY;$('npPlay').setAttribute('aria-label',playing?'Pause':'Play');
-    document.querySelectorAll('.playbtn').forEach(b=>{b.innerHTML=playing?PAUSE.replace('<svg','<svg style="width:7px;height:7px;color:#fff"'):PLAY.replace('<svg','<svg style="width:7px;height:7px;color:#fff"');b.setAttribute('aria-label',playing?'Pause music':'Play music')});
+    document.querySelectorAll('.playbtn').forEach(b=>{b.innerHTML=playing?PAUSE.replace('<svg','<svg class="u-pbico"'):PLAY.replace('<svg','<svg class="u-pbico"');b.setAttribute('aria-label',playing?'Pause music':'Play music')});
     document.querySelectorAll('.fab').forEach(f=>f.classList.toggle('on',playing));
     [...pl.querySelectorAll('button')].forEach((b,k)=>{b.classList.toggle('now',k===cur);b.setAttribute('aria-current',k===cur?'true':'false')});
     pmScreen.classList.toggle('playing',playing);
@@ -306,4 +307,20 @@
   hint.addEventListener('click',()=>hint.hidden=true);
   tryAutoplay();
   ui();
+})();
+
+/* Hidden CTF: the vault only stores the flag's SHA-256 hash, never the flag itself */
+(function(){
+  console.log('%cGuardian online.','color:#29e0e8;font:700 14px monospace','\nCurious? Every recon starts with view-source.');
+  const form=document.getElementById('vaultForm');if(!form)return;
+  const HASH='f6a1f0161496d92e9272f150a964fede30f52eaae4c4b839b4f8129cdbcdfcfa';
+  const msg=document.getElementById('vaultMsg'),win=document.getElementById('vaultWin'),input=document.getElementById('vaultFlag');
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!(window.crypto&&crypto.subtle)){msg.textContent='The vault needs a secure (HTTPS) connection.';return}
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input.value.trim()));
+    const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(hex===HASH){msg.className='ok';msg.textContent='ACCESS GRANTED. Nice work, agent.';form.hidden=true;win.hidden=false}
+    else{msg.className='bad';msg.textContent='ACCESS DENIED. That is not the flag. This attempt has been logged. Probably.';input.select()}
+  });
 })();
