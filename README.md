@@ -1,6 +1,8 @@
 # Saravanan Kumar — Portfolio
 
-Personal portfolio of **Saravanan Kumar**, full-stack developer and B.Tech CSE (Cyber Security) student at SRM Institute of Science and Technology, Tiruchirappalli.
+Personal portfolio of **Saravanan Kumar**: aspiring cybersecurity engineer, full-stack developer and AWS Certified Cloud Practitioner, studying B.Tech CSE (Cyber Security) at SRM Institute of Science and Technology, Tiruchirappalli.
+
+Live site: https://portfolio-gules-psi-41.vercel.app
 
 ## Features
 - Sunset sky with a three-layer parallax city skyline
@@ -16,25 +18,16 @@ Personal portfolio of **Saravanan Kumar**, full-stack developer and B.Tech CSE (
 ├── index.html                    # The whole site: HTML, CSS and JavaScript
 ├── 404.html                      # Sends unknown URLs to the site's "Route not found" screen
 ├── favicon.svg                   # Browser tab icon
-├── .nojekyll                     # Tells GitHub Pages to serve files as-is
+├── .nojekyll                     # Only matters if the site is ever served from GitHub Pages
 ├── .gitignore
-├── LICENSE                       # MIT
-└── .github/workflows/deploy.yml  # Auto-deploys to GitHub Pages on every push to main
+└── LICENSE                       # MIT
 ```
 
 ## Run locally
 Open `index.html` in any browser. Nothing to install.
 
-## Deploy on GitHub Pages
-1. Push or upload these files to the `main` branch of a GitHub repository.
-2. Open the repository's **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **GitHub Actions**.
-4. Open the **Actions** tab and wait for "Deploy portfolio to GitHub Pages" to finish (about a minute).
-5. The site is live at `https://<your-username>.github.io/<repo-name>/`.
-
-Every later push to `main` redeploys automatically.
-
-> Tip: name the repository `<your-username>.github.io` to publish at `https://<your-username>.github.io/` with no repo name in the URL.
+## Deployment
+The site is hosted on **Vercel**, connected to this repository. Every push to `main` redeploys it automatically, usually within a minute; the result shows as the "Vercel" check on the commit. There is no build step: Vercel serves the files as they are.
 
 ## Contact
 - Email: kumarsaravanan2005@gmail.com
