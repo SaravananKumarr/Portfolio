@@ -31,4 +31,4 @@ The site is hosted on **Vercel**, connected to this repository. Every push to `m
 
 ## Contact
 - Email: kumarsaravanan2005@gmail.com
-- LinkedIn: https://www.linkedin.com/in/saravanank-94753b2b4
+- LinkedIn: https://www.linkedin.com/in/saravanan-k-94753b2b4
